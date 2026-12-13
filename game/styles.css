@@ -1,0 +1,44 @@
+/* Last Light Tackle — page shell. The game itself is one canvas;
+   this sheet only centres it on a deep-water backdrop and scales it
+   to the window while keeping the 16:9 frame. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: radial-gradient(120% 90% at 50% 0%, #14313d 0%, #0a1d26 55%, #05121a 100%);
+  font-family: Georgia, 'Times New Roman', serif;
+  overflow: hidden;
+}
+
+#stage {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#lake {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 214, 150, 0.14);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#fallback {
+  position: absolute;
+  color: #cfe3ea;
+  font-size: 18px;
+  text-align: center;
+  pointer-events: none;
+}
+
+body.playing #fallback { display: none; }
